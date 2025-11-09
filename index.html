@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tulsa — Tienda (Imágenes garantizadas)</title>
+<meta name="description" content="Tulsa — tienda juvenil. Imágenes embebidas para garantizar visualización." />
+<style>
+  :root{
+    --bg:#071022; --muted:#9aa4b2; --cyan:#00D1FF; --pink:#FF69B4; --text:#e6f0f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter, Poppins, system-ui; background:linear-gradient(160deg,#020204,#071022 45%,#061224); color:var(--text); display:flex;justify-content:center;padding:28px;min-height:100vh}
+  .wrap{width:100%;max-width:1200px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:68px;height:68px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--cyan),var(--pink));}
+  .brand h1{margin:0;font-size:20px;color:var(--pink)} .brand p{margin:0;color:var(--muted);font-size:12px}
+  .controls{display:flex;align-items:center;gap:12px}
+  .search{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:12px;min-width:220px}
+  .search input{background:transparent;border:0;outline:0;color:inherit}
+  .filters{display:flex;gap:8px}
+  .btn{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--text)}
+  .btn.primary{background:linear-gradient(90deg,var(--cyan),var(--pink));color:#071022;font-weight:700}
+
+  .content{display:grid;grid-template-columns:1fr 360px;gap:20px}
+  .catalog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px;transition:transform .18s}
+  .card:hover{transform:translateY(-6px)}
+  .thumb{width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#061020;display:flex;align-items:center;justify-content:center}
+  .meta{display:flex;justify-content:space-between;align-items:center}
+  .meta h3{margin:0;font-size:15px}
+  .desc{font-size:13px;color:var(--muted);min-height:42px}
+  .price{font-weight:700}
+
+  aside.cart{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+  .cart-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto}
+  .cart-item{display:flex;gap:10px;align-items:center}
+  .cart-item .mini{width:64px;height:64px;border-radius:8px;overflow:hidden;flex-shrink:0}
+
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,0.6);z-index:200}
+  .modal.show{display:flex}
+  .modal-card{background:linear-gradient(180deg,#071022,#061224);padding:16px;border-radius:12px;width:100%;max-width:920px;display:flex;gap:16px}
+  .modal-img{width:360px;height:360px;object-fit:cover;border-radius:10px}
+
+  footer{text-align:center;color:var(--muted);margin-top:18px;font-size:13px}
+
+  /* STYLED SVG PLACEHOLDERS */
+  .svg-photo{width:100%;height:100%;display:block}
+  .photo-bg{filter:drop-shadow(0 6px 20px rgba(0,0,0,0.6))}
+
+  @media (max-width:980px){.content{grid-template-columns:1fr}.modal-card{flex-direction:column}.modal-img{width:100%;height:320px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- Logo SVG -->
+          <svg viewBox="0 0 100 100" width="56" height="56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tulsa">
+            <defs>
+              <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#00D1FF"/><stop offset="1" stop-color="#FF69B4"/></linearGradient>
+            </defs>
+            <rect x="6" y="6" width="88" height="88" rx="18" fill="url(#lg)"/>
+            <path d="M30 64c6-10 14-18 30-20" stroke="#02121A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M46 36c6 6 14 6 22 4" stroke="#02121A" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Tulsa</h1>
+          <p>Juvenil · Ropa · Accesorios · Tecnología · Calzado</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <input id="searchInput" placeholder="Buscar productos (ej. 'sudadera')" />
+        </div>
+        <div class="filters">
+          <button class="btn" data-filter="all">Todos</button>
+          <button class="btn" data-filter="ropa">Ropa</button>
+          <button class="btn" data-filter="accesorios">Accesorios</button>
+          <button class="btn" data-filter="tecnologia">Tecnología</button>
+          <button class="btn" data-filter="calzado">Calzado</button>
+        </div>
+        <button id="cartBtn" class="btn primary">Carrito (0)</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="catalog">
+        <div class="catalog-top">
+          <h2 style="margin:0">Catálogo</h2>
+          <div style="color:var(--muted);font-size:13px">Formato: imágenes embebidas (garantizadas)</div>
+        </div>
+
+        <div id="productGrid" class="grid"></div>
+      </section>
+
+      <aside class="cart" aria-label="Carrito">
+        <h2>Carrito</h2>
+        <div id="cartList" class="cart-list"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <div style="color:var(--muted)">Total:</div>
+          <div id="cartTotal" style="font-weight:700">$0.00</div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="checkout" class="btn primary" style="flex:1">Pagar</button>
+          <button id="clearCart" class="btn">Vaciar</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>© <span id="year"></span> Tulsa — Imágenes embebidas (SVG)</footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div id="modalSvg" class="modal-img"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+        <button id="closeModal" class="btn" style="align-self:flex-end">Cerrar</button>
+        <h3 id="modalTitle" style="margin:0"></h3>
+        <div id="modalCategory" style="color:var(--muted);font-size:13px"></div>
+        <p id="modalDesc" style="color:var(--muted)"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div id="modalPrice" style="font-weight:800;font-size:20px"></div>
+          <div>
+            <label style="font-size:13px;color:var(--muted);display:block;margin-bottom:6px">Cantidad</label>
+            <input id="qty" type="number" min="1" value="1"/>
+          </div>
+        </div>
+        <div style="margin-top:auto;display:flex;gap:8px;justify-content:flex-end">
+          <button id="addToCartBtn" class="btn primary">Añadir al carrito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* Productos: cada entrada incluye una función que genera un SVG "foto" embebida.
+   Las SVGs son visuales (gradientes + silueta + nombre del producto) y cargan en todos los navegadores.
+   Si luego quieres que ponga fotos reales, puedes subir imágenes o dar URLs directas. */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const products = [
+  {id:1, name:"Camiseta Neon Wave", category:"ropa", price:24.99, desc:"Camiseta juvenil con estampado neón." , svgKind:"shirt"},
+  {id:2, name:"Pantalón Trail", category:"ropa", price:49.99, desc:"Pantalón estilo urbano, resistente." , svgKind:"pants"},
+  {id:3, name:"Sudadera Glow", category:"ropa", price:54.99, desc:"Sudadera con capucha y detalles reflectantes." , svgKind:"hoodie"},
+  {id:4, name:"Zapatillas Sprint", category:"calzado", price:89.99, desc:"Zapatillas deportivas con amortiguación." , svgKind:"shoes"},
+  {id:5, name:"Mochila Nomad", category:"accesorios", price:59.99, desc:"Mochila para laptop y viajes cortos." , svgKind:"backpack"},
+  {id:6, name:"Reloj Orbit", category:"accesorios", price:129.99, desc:"Reloj minimal con notificaciones." , svgKind:"watch"},
+  {id:7, name:"Audífonos Pulse", category:"tecnologia", price:79.99, desc:"Audífonos inalámbricos de alta fidelidad." , svgKind:"headphones"},
+  {id:8, name:"Cargador ZipCharge", category:"tecnologia", price:19.99, desc:"Cargador portátil rápido." , svgKind:"charger"}
+];
+
+const productGrid = document.getElementById('productGrid');
+const cartListEl = document.getElementById('cartList');
+const cartTotalEl = document.getElementById('cartTotal');
+const cartBtn = document.getElementById('cartBtn');
+const modal = document.getElementById('modal');
+const modalSvg = document.getElementById('modalSvg');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalPrice = document.getElementById('modalPrice');
+const modalCategory = document.getElementById('modalCategory');
+const qtyInput = document.getElementById('qty');
+const addToCartBtn = document.getElementById('addToCartBtn');
+const closeModalBtn = document.getElementById('closeModal');
+const searchInput = document.getElementById('searchInput');
+const filterButtons = document.querySelectorAll('[data-filter]');
+let cart = [];
+
+// Generador de SVGs "foto" (optimizado, ligero)
+function genSvgData(product, w=800, h=800){
+  // Colors and shapes per category for variety
+  const grad1 = (product.category==='ropa'||product.category==='calzado')? '#0fc5ff' : '#ff7ab6';
+  const grad2 = (product.category==='tecnologia'||product.category==='accesorios')? '#ff7ab6' : '#00a8ff';
+  // simple silhouette shapes per svgKind
+  const silhouette = {
+    shirt: '<path d="M120 200 L220 160 L300 200 L320 160 L360 200 L360 520 L120 520 Z" fill="rgba(0,0,0,0.35)"/>',
+    pants: '<rect x="140" y="180" width="220" height="320" rx="18" fill="rgba(0,0,0,0.35)"/>',
+    hoodie: '<path d="M120 200 Q220 140 340 200 L360 520 L120 520 Z" fill="rgba(0,0,0,0.35)"/>',
+    shoes: '<ellipse cx="260" cy="420" rx="120" ry="60" fill="rgba(0,0,0,0.35)"/><ellipse cx="420" cy="420" rx="120" ry="60" fill="rgba(0,0,0,0.35)"/>',
+    backpack: '<rect x="160" y="160" width="200" height="300" rx="22" fill="rgba(0,0,0,0.35)"/>',
+    watch: '<circle cx="300" cy="300" r="120" fill="rgba(0,0,0,0.35)"/>',
+    headphones: '<path d="M180 300 a1 1 0 0 1 240 0" stroke="rgba(0,0,0,0.35)" stroke-width="60" fill="none" stroke-linecap="round"/>',
+    charger: '<rect x="220" y="240" width="160" height="220" rx="18" fill="rgba(0,0,0,0.35)"/>'
+  }[product.svgKind] || '<rect x="140" y="160" width="220" height="320" rx="18" fill="rgba(0,0,0,0.35)"/>';
+
+  // Create SVG as a string
+  const svg = `
+  <svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}' class='svg-photo' role='img' aria-label='${escapeHtml(product.name)}'>
+    <defs>
+      <linearGradient id='g${product.id}' x1='0' y1='0' x2='1' y2='1'>
+        <stop offset='0' stop-color='${grad1}'/>
+        <stop offset='1' stop-color='${grad2}'/>
+      </linearGradient>
+      <filter id='f${product.id}' x='-10%' y='-10%' width='120%' height='120%'>
+        <feDropShadow dx='0' dy='8' stdDeviation='18' flood-color='rgba(0,0,0,0.5)'/>
+      </filter>
+    </defs>
+    <rect width='100%' height='100%' rx='24' fill='url(#g${product.id})' class='photo-bg'/>
+    ${silhouette}
+    <rect x='0' y='${h-120}' width='100%' height='120' fill='rgba(0,0,0,0.26)' rx='0'/>
+    <text x='24' y='${h-66}' font-family='Inter, Poppins, sans-serif' font-size='34' fill='white' font-weight='700'>${escapeHtml(product.name)}</text>
+    <text x='24' y='${h-30}' font-family='Inter, Poppins, sans-serif' font-size='14' fill='rgba(255,255,255,0.85)'>${escapeHtml(product.desc)}</text>
+  </svg>
+  `;
+  // Encode as data URI
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+}
+
+// Renderiza productos en la rejilla
+function renderProducts(list){
+  productGrid.innerHTML = '';
+  list.forEach(p=>{
+    const el = document.createElement('article');
+    el.className = 'card';
+    const imgData = genSvgData(p,800,800);
+    el.innerHTML = `
+      <div class="thumb"><img src="${imgData}" alt="${escapeHtml(p.name)}" /></div>
+      <div class="meta"><h3>${escapeHtml(p.name)}</h3><div class="price">$${p.price.toFixed(2)}</div></div>
+      <div class="desc">${escapeHtml(p.desc)}</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn" data-action="view" data-id="${p.id}">Ver</button>
+        <button class="btn primary" data-action="add" data-id="${p.id}">Agregar</button>
+      </div>
+    `;
+    productGrid.appendChild(el);
+  });
+}
+
+// Filtros
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.getAttribute('data-filter');
+    if(f === 'all') renderProducts(products);
+    else renderProducts(products.filter(x => x.category === f));
+  });
+});
+
+// Buscador
+searchInput.addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().trim();
+  if(!q) renderProducts(products);
+  else renderProducts(products.filter(p => (p.name + ' ' + p.desc).toLowerCase().includes(q)));
+});
+
+// Delegación botones Ver/Agregar
+productGrid.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if(!b) return;
+  const id = Number(b.getAttribute('data-id'));
+  const action = b.getAttribute('data-action');
+  const prod = products.find(x => x.id === id);
+  if(!prod) return;
+  if(action === 'view') openModal(prod);
+  if(action === 'add') addToCart(prod,1);
+});
+
+// Modal
+function openModal(prod){
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  modalSvg.innerHTML = "<img src='"+genSvgData(prod,720,720)+"' alt='"+escapeHtml(prod.name)+"' style='width:100%;height:100%;object-fit:cover;border-radius:8px' />";
+  modalTitle.textContent = prod.name;
+  modalDesc.textContent = prod.desc;
+  modalPrice.textContent = "$" + prod.price.toFixed(2);
+  modalCategory.textContent = prod.category;
+  qtyInput.value = 1;
+  addToCartBtn.onclick = () => { addToCart(prod, Math.max(1,Number(qtyInput.value||1))); closeModal(); };
+}
+function closeModal(){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+closeModalBtn.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+
+// CARRITO
+function addToCart(prod, qty){
+  const existing = cart.find(c => c.id === prod.id);
+  if(existing) existing.qty += qty; else cart.push({ id: prod.id, name: prod.name, price: prod.price, image: genSvgData(prod,200,200), qty });
+  updateCartUI(); saveCart();
+}
+function updateCartUI(){
+  cartListEl.innerHTML = '';
+  let total = 0; let count = 0;
+  cart.forEach(item => {
+    total += item.price * item.qty; count += item.qty;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <div class="mini"><img src="${item.image}" alt="${escapeHtml(item.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:8px"></div>
+      <div style="flex:1">
+        <div style="font-weight:600">${escapeHtml(item.name)}</div>
+        <div style="color:var(--muted);font-size:13px">$${item.price.toFixed(2)} · x${item.qty}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn" data-action="inc" data-id="${item.id}">+</button>
+        <button class="btn" data-action="dec" data-id="${item.id}">-</button>
+      </div>
+    `;
+    cartListEl.appendChild(row);
+  });
+  cartTotalEl.textContent = "$" + total.toFixed(2);
+  cartBtn.textContent = `Carrito (${count})`;
+}
+
+// + / - en carrito
+cartListEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const id = Number(b.getAttribute('data-id')); const action = b.getAttribute('data-action');
+  const idx = cart.findIndex(c=>c.id===id); if(idx === -1) return;
+  if(action === 'inc') cart[idx].qty += 1;
+  if(action === 'dec'){ cart[idx].qty -= 1; if(cart[idx].qty <= 0) cart.splice(idx,1); }
+  updateCartUI(); saveCart();
+});
+
+// Vaciar/pagar
